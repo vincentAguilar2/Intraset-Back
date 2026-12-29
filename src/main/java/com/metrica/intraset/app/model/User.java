@@ -1,13 +1,11 @@
 package com.metrica.intraset.app.model;
 
-import java.sql.Timestamp;
 import java.util.Date;
 import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 
