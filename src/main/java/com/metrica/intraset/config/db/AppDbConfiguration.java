@@ -1,7 +1,5 @@
 package com.metrica.intraset.config.db;
 
-import java.util.Map;
-
 import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Qualifier;
