@@ -3,18 +3,23 @@ package com.metrica.intraset.app.model;
 import java.time.LocalDateTime;
 import java.util.Set;
 
+import org.hibernate.annotations.Check;
+
+import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
-
-
 @jakarta.persistence.Entity
-@Table(name = "employee")
+@Table(name = "employee", 
+		check = @CheckConstraint(
+				name = "check_users_not_own_supervisor",
+				constraint = "supervisor_id <> id"))
 public class User {
 	@jakarta.persistence.Id
 	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
@@ -29,21 +34,20 @@ public class User {
 	private Set<Role> roles;
 	private LocalDateTime createdAt;
 	@jakarta.persistence.OneToOne
+	// Mapa clave año valor Holiday
 	private Holiday holidays;
 	@Column(nullable = false)
 	private double dailyHours;
 	@jakarta.persistence.ManyToOne(fetch = FetchType.LAZY)
-	@jakarta.persistence.JoinColumn(name = "supervised")
-	//TODO añadir restricciones en BBDD
 	private User supervisor;
-	@ManyToMany(mappedBy = "supervisor", fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "supervisor", fetch = FetchType.LAZY)
 	private Set<User> supervised;
 	@ManyToMany
 	private Set<Project> projects;
 	
+	// Diferencia entre entity y objeto de dominio
 	public User() {
 		super();
-		this.createdAt = LocalDateTime.now();
 	}
 	
 	public LocalDateTime getCreatedAt() {
@@ -125,9 +129,4 @@ public class User {
 	public void setCreatedAt(LocalDateTime createdAt) {
 		this.createdAt = createdAt;
 	}
-	
-	
-	
-	
-	
 }
