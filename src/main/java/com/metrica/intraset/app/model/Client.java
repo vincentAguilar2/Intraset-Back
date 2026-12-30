@@ -3,12 +3,9 @@ package com.metrica.intraset.app.model;
 import java.util.Set;
 import java.util.UUID;
 
-import org.springframework.stereotype.Component;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.GenerationType;
 
-@Component
 @jakarta.persistence.Entity
 @jakarta.persistence.Table(indexes = @jakarta.persistence.Index(columnList = "name", name = "CLIENT_INDEX"))
 public class Client {
