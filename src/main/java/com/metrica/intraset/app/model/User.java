@@ -2,8 +2,8 @@ package com.metrica.intraset.app.model;
 
 import java.time.LocalDateTime;
 import java.util.Set;
-
-import org.hibernate.annotations.Check;
+import java.util.TreeMap;
+import java.util.UUID;
 
 import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
@@ -13,29 +13,27 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
 
 @jakarta.persistence.Entity
-@Table(name = "employee", 
-		check = @CheckConstraint(
-				name = "check_users_not_own_supervisor",
-				constraint = "supervisor_id <> id"))
+@jakarta.persistence.Table(name = "employee", 
+				check = @CheckConstraint(
+						name = "check_users_not_own_supervisor", 
+						constraint = "supervisor_id <> id"))
 public class User {
 	@jakarta.persistence.Id
-	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
-	private int id;
+	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.UUID)
+	private UUID id;
 	@Column(nullable = false)
 	private String name;
-	@jakarta.persistence.ManyToOne()
+	@jakarta.persistence.ManyToOne
 	@JoinColumn(nullable = false)
 	private Department department;
 	@Column(nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Set<Role> roles;
 	private LocalDateTime createdAt;
-	@jakarta.persistence.OneToOne
-	// Mapa clave año valor Holiday
-	private Holiday holidays;
+	@jakarta.persistence.OneToMany(mappedBy = "user")
+	private TreeMap<Integer, Holiday> holidays;
 	@Column(nullable = false)
 	private double dailyHours;
 	@jakarta.persistence.ManyToOne(fetch = FetchType.LAZY)
@@ -44,21 +42,16 @@ public class User {
 	private Set<User> supervised;
 	@ManyToMany
 	private Set<Project> projects;
-	
-	// Diferencia entre entity y objeto de dominio
+
 	public User() {
 		super();
 	}
-	
-	public LocalDateTime getCreatedAt() {
-		return this.createdAt;
-	}
 
-	public int getId() {
+	public UUID getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(UUID id) {
 		this.id = id;
 	}
 
@@ -86,11 +79,19 @@ public class User {
 		this.roles = roles;
 	}
 
-	public Holiday getHolidays() {
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public TreeMap<Integer, Holiday> getHolidays() {
 		return holidays;
 	}
 
-	public void setHolidays(Holiday holidays) {
+	public void setHolidays(TreeMap<Integer, Holiday> holidays) {
 		this.holidays = holidays;
 	}
 
@@ -124,9 +125,5 @@ public class User {
 
 	public void setProjects(Set<Project> projects) {
 		this.projects = projects;
-	}
-
-	public void setCreatedAt(LocalDateTime createdAt) {
-		this.createdAt = createdAt;
 	}
 }

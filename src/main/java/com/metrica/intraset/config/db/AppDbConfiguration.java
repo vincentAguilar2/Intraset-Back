@@ -17,11 +17,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import jakarta.persistence.EntityManagerFactory;
 
 @Configuration
-@EnableJpaRepositories(
-	    basePackages = "com.metrica.intraset.app.repo",
-	    entityManagerFactoryRef = "appEntityManagerFactory",
-	    transactionManagerRef = "appTransactionManager"
-	)
+@EnableJpaRepositories(basePackages = "com.metrica.intraset.app.repo", entityManagerFactoryRef = "appEntityManagerFactory", transactionManagerRef = "appTransactionManager")
 public class AppDbConfiguration {
 	@Primary
 	@Bean
@@ -34,17 +30,13 @@ public class AppDbConfiguration {
 	@Bean
 	public LocalContainerEntityManagerFactoryBean appEntityManagerFactory(EntityManagerFactoryBuilder builder,
 			@Qualifier("appDataSource") DataSource dataSource) {
-
-		return builder
-				.dataSource(dataSource)
-				.packages("com.metrica.intraset.app.model")
-				.persistenceUnit("app_db")
+		return builder.dataSource(dataSource).packages("com.metrica.intraset.app.model").persistenceUnit("app_db")
 				.build();
 	}
-	
+
 	@Bean
 	public PlatformTransactionManager appTransactionManager(
-	        @Qualifier("appEntityManagerFactory") EntityManagerFactory emf) {
-	    return new JpaTransactionManager(emf);
+			@Qualifier("appEntityManagerFactory") EntityManagerFactory emf) {
+		return new JpaTransactionManager(emf);
 	}
 }

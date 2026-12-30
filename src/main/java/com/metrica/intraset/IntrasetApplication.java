@@ -12,9 +12,7 @@ public class IntrasetApplication {
 
 	public static void main(String[] args) {
 		ApplicationContext context = SpringApplication.run(IntrasetApplication.class, args);
-		UserCredentialsRepository repo = context.getBean(UserCredentialsRepository.class);
-	
-		
+		UserCredentialsRepository repo = context.getBean(UserCredentialsRepository.class);	
 	}
 
 }

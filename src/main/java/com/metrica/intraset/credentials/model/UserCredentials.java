@@ -11,7 +11,7 @@ public class UserCredentials {
 	private UUID id;
 	@Column(unique = true, updatable = false)
 	private String email;
-	//TODO encriptado
+	// TODO encriptado
 	@Column(nullable = false, updatable = false)
 	private String password;
 	public UUID getId() {
