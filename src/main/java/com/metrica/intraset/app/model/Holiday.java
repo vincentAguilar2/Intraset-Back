@@ -35,7 +35,9 @@ public class Holiday {
 	}
 
 	public void setCurrentYear(int currentYear) {
-		this.currentYear = currentYear;
+		if (String.valueOf(currentYear).matches("[0-9]{4}")) {
+			this.currentYear = currentYear;
+		}
 	}
 
 	public User getUser() {

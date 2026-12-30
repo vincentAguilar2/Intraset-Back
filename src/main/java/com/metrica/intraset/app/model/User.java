@@ -100,7 +100,9 @@ public class User {
 	}
 
 	public void setDailyHours(double dailyHours) {
-		this.dailyHours = dailyHours;
+		if (dailyHours < 24) {
+			this.dailyHours = dailyHours;
+		}
 	}
 
 	public User getSupervisor() {

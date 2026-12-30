@@ -3,9 +3,12 @@ package com.metrica.intraset.app.model;
 import java.util.Set;
 import java.util.UUID;
 
+import org.springframework.stereotype.Component;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.GenerationType;
 
+@Component
 @jakarta.persistence.Entity
 @jakarta.persistence.Table(indexes = @jakarta.persistence.Index(columnList = "name", name = "CLIENT_INDEX"))
 public class Client {
@@ -41,7 +44,9 @@ public class Client {
 	}
 
 	public void setEmail(String email) {
-		this.email = email;
+		if (email != null && email.toLowerCase().matches("[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}")) {
+			this.email = email;
+		}
 	}
 
 	public String getPhoneNumber() {
@@ -49,7 +54,9 @@ public class Client {
 	}
 
 	public void setPhoneNumber(String phoneNumber) {
-		this.phoneNumber = phoneNumber;
+		if (phoneNumber != null && phoneNumber.matches("[0-9]{9}")) {
+			this.phoneNumber = phoneNumber;
+		}
 	}
 
 	public Set<Project> getProjects() {
