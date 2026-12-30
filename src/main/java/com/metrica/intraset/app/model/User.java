@@ -1,6 +1,6 @@
 package com.metrica.intraset.app.model;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.Set;
 
 import jakarta.persistence.Column;
@@ -19,7 +19,7 @@ public class User {
 	@jakarta.persistence.Id
 	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	private int id;
-	@Column(nullable = false, length = 120)
+	@Column(nullable = false)
 	private String name;
 	@jakarta.persistence.ManyToOne()
 	@JoinColumn(nullable = false)
@@ -27,8 +27,7 @@ public class User {
 	@Column(nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Set<Role> roles;
-	//TODO aspecto
-	private Date createdAt;
+	private LocalDateTime createdAt;
 	@jakarta.persistence.OneToOne
 	private Holiday holidays;
 	@Column(nullable = false)
@@ -41,6 +40,92 @@ public class User {
 	private Set<User> supervised;
 	@ManyToMany
 	private Set<Project> projects;
+	
+	public User() {
+		super();
+		this.createdAt = LocalDateTime.now();
+	}
+	
+	public LocalDateTime getCreatedAt() {
+		return this.createdAt;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public Department getDepartment() {
+		return department;
+	}
+
+	public void setDepartment(Department department) {
+		this.department = department;
+	}
+
+	public Set<Role> getRoles() {
+		return roles;
+	}
+
+	public void setRoles(Set<Role> roles) {
+		this.roles = roles;
+	}
+
+	public Holiday getHolidays() {
+		return holidays;
+	}
+
+	public void setHolidays(Holiday holidays) {
+		this.holidays = holidays;
+	}
+
+	public double getDailyHours() {
+		return dailyHours;
+	}
+
+	public void setDailyHours(double dailyHours) {
+		this.dailyHours = dailyHours;
+	}
+
+	public User getSupervisor() {
+		return supervisor;
+	}
+
+	public void setSupervisor(User supervisor) {
+		this.supervisor = supervisor;
+	}
+
+	public Set<User> getSupervised() {
+		return supervised;
+	}
+
+	public void setSupervised(Set<User> supervised) {
+		this.supervised = supervised;
+	}
+
+	public Set<Project> getProjects() {
+		return projects;
+	}
+
+	public void setProjects(Set<Project> projects) {
+		this.projects = projects;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+	
 	
 	
 	

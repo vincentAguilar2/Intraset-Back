@@ -12,4 +12,31 @@ public class Holiday {
 	private int currentYear;
 	@jakarta.persistence.OneToOne(mappedBy = "holidays")
 	private User user;
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+	public int getAvailableDays() {
+		return availableDays;
+	}
+	public void setAvailableDays(int availableDays) {
+		this.availableDays = availableDays;
+	}
+	public int getCurrentYear() {
+		return currentYear;
+	}
+	public void setCurrentYear(int currentYear) {
+		this.currentYear = currentYear;
+	}
+	public User getUser() {
+		return user;
+	}
+	public void setUser(User user) {
+		this.user = user;
+	}
+
+	
+
 }	
