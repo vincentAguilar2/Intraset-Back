@@ -41,7 +41,9 @@ public class Client {
 	}
 
 	public void setEmail(String email) {
-		this.email = email;
+		if (email != null && email.toLowerCase().matches("[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}")) {
+			this.email = email;
+		}
 	}
 
 	public String getPhoneNumber() {
@@ -49,7 +51,9 @@ public class Client {
 	}
 
 	public void setPhoneNumber(String phoneNumber) {
-		this.phoneNumber = phoneNumber;
+		if (phoneNumber != null && phoneNumber.matches("[0-9]{9}")) {
+			this.phoneNumber = phoneNumber;
+		}
 	}
 
 	public Set<Project> getProjects() {

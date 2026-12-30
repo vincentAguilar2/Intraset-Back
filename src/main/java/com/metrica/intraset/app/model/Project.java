@@ -52,7 +52,9 @@ public class Project {
 	}
 
 	public void setEmail(String email) {
-		this.email = email;
+		if (email != null && email.toLowerCase().matches("[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,3}") && email != null) {
+			this.email = email;
+		}
 	}
 
 	public Client getClient() {
