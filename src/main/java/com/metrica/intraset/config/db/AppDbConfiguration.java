@@ -17,7 +17,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import jakarta.persistence.EntityManagerFactory;
 
 @Configuration
-@EnableJpaRepositories(basePackages = "com.metrica.intraset.app.repo", entityManagerFactoryRef = "appEntityManagerFactory", transactionManagerRef = "appTransactionManager")
+@EnableJpaRepositories(basePackages = "com.metrica.intraset.app.repositories", entityManagerFactoryRef = "appEntityManagerFactory", transactionManagerRef = "appTransactionManager")
 public class AppDbConfiguration {
 	@Primary
 	@Bean

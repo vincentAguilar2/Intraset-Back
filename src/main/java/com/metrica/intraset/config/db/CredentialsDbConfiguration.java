@@ -16,7 +16,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import jakarta.persistence.EntityManagerFactory;
 
 @Configuration
-@EnableJpaRepositories(basePackages = "com.metrica.intraset.credentials.repo", entityManagerFactoryRef = "credentialsEntityManagerFactory", transactionManagerRef = "credentialsTransactionManager")
+@EnableJpaRepositories(basePackages = "com.metrica.intraset.credentials.repositories", entityManagerFactoryRef = "credentialsEntityManagerFactory", transactionManagerRef = "credentialsTransactionManager")
 public class CredentialsDbConfiguration {
 	@Bean
 	@ConfigurationProperties("spring.datasource.credentials")
