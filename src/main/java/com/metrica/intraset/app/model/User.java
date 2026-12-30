@@ -1,9 +1,12 @@
 package com.metrica.intraset.app.model;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
+
+import org.hibernate.annotations.CreationTimestamp;
 
 import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
@@ -31,7 +34,8 @@ public class User {
 	@Column(nullable = false)
 	@Enumerated(EnumType.STRING)
 	private Set<Role> roles;
-	private LocalDateTime createdAt;
+	@CreationTimestamp
+	private Instant createdAt;
 	@jakarta.persistence.OneToMany(mappedBy = "user")
 	private TreeMap<Integer, Holiday> holidays;
 	@Column(nullable = false)
@@ -79,11 +83,11 @@ public class User {
 		this.roles = roles;
 	}
 
-	public LocalDateTime getCreatedAt() {
+	public Instant getCreatedAt() {
 		return createdAt;
 	}
 
-	public void setCreatedAt(LocalDateTime createdAt) {
+	public void setCreatedAt(Instant createdAt) {
 		this.createdAt = createdAt;
 	}
 
