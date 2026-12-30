@@ -7,9 +7,9 @@ public class UserCredentials {
 	@jakarta.persistence.Id
 	@jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
 	private int id;
-	@Column(unique = true)
-	private int email;
+	@Column(unique = true, updatable = false)
+	private String email;
 	//TODO encriptado
-	@Column(nullable = false)
+	@Column(nullable = false, updatable = false)
 	private String password;
 }
